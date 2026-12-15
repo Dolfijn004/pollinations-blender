@@ -166,7 +166,40 @@ background and lighting reference.
 | `api.py` | Pollinations HTTP helpers (models, image, device sign-in), no `bpy` import |
 | `blender_manifest.toml` | Blender extension manifest (Blender 4.2+, `add-on`) |
 | `assets/workflow.svg` | Workflow diagram used in this README |
+| `assets/test_render_standin.png` | Background-mode test render with a local stand-in texture |
 | `LICENSE` | GNU General Public License v3.0 or later |
+
+## Testing status
+
+Tested with Blender 5.3.1 (portable Windows build) in background mode:
+
+- `blender --command extension validate` passes.
+- `blender --command extension build` creates `pollinations_blender-1.0.0.zip`.
+- `blender --command extension install-file -r user_default -e <zip>` installs
+  and enables the extension in an isolated profile.
+- The extension enables cleanly. The panel, operators and scene properties
+  register.
+- With no API key, **Generate** stops with "Sign in or paste an API key first".
+- HTTPS from Blender's Python works: `/models` returned 93 image models and the
+  device sign-in endpoint returned a user code.
+- The result handlers were tested in Blender with a local stand-in PNG (no
+  network): the image was packed, wired to the Principled BSDF Base Color of a
+  UV sphere, added as a Reference Image empty, and used in a new equirectangular
+  world. A Cycles CPU test render succeeded.
+
+![Background-mode test render with a stand-in texture](assets/test_render_standin.png)
+
+*Background-mode test render (320 x 240, Cycles CPU). The texture is a local
+stand-in PNG applied by the extension, not a Pollinations generation.*
+
+Not tested yet:
+
+- Live image generation and browser sign-in inside Blender. Anonymous requests
+  to `/image/{prompt}` return HTTP 401 (`A valid API key is required`), and no
+  API key was available during the automated test.
+- Interactive UI behavior in the Blender window.
+- The full Blender 4.2 LTS line: the test ran on 5.3.1, and the manifest targets
+  4.2+.
 
 ## Development
 

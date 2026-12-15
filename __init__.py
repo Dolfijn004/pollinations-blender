@@ -320,7 +320,8 @@ def _apply_reference(img, scene):
 
 def _apply_world(img, scene):
     world = bpy.data.worlds.new("Pollinations World")
-    world.use_nodes = True
+    if world.node_tree is None:
+        world.use_nodes = True
     nodes = world.node_tree.nodes
     links = world.node_tree.links
     background = next((n for n in nodes if n.type == "BACKGROUND"), None)

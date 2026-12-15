@@ -14,3 +14,13 @@ copyright = ["2026 Dolfijn004"]
 
 [permissions]
 network = "Call the Pollinations API to generate images"
+
+[build]
+paths_exclude_pattern = [
+    "__pycache__/",
+    ".git/",
+    "*.zip",
+    "assets/",
+    "README.md",
+    ".gitignore",
+]
