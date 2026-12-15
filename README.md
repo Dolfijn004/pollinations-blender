@@ -123,6 +123,28 @@ Notes:
 The result is an LDR image, not a real HDR environment. It is a quick
 background and lighting reference.
 
+## Screenshots from the GUI test
+
+These screenshots come from Blender 5.3.1 with the extension installed in an
+isolated profile. The test used two real generations with
+`black-forest-labs/flux.1-schnell`.
+
+![Pollinations tab in the 3D Viewport sidebar](assets/screenshots/01_panel.png)
+
+*The Pollinations tab in the N-panel of the 3D Viewport. The API key is loaded
+(masked) and a UV sphere is ready for the texture workflow.*
+
+![Pollinations panel with prompt and model](assets/screenshots/02_prompt_model.png)
+
+*Detail of the N-panel with the texture prompt and the model
+`black-forest-labs/flux.1-schnell` (shown as FLUX.1 Schnell). The sidebar is
+narrow, so long fields are shortened in the panel.*
+
+![Generated texture and world in the 3D Viewport](assets/screenshots/03_result.png)
+
+*After two generations: the sphere uses the generated teal and ochre tile
+texture, and the viewport shows the generated desert world background.*
+
 ## Model list and credits
 
 - Image models come from the live endpoint <https://gen.pollinations.ai/models>.
@@ -167,25 +189,27 @@ background and lighting reference.
 | `blender_manifest.toml` | Blender extension manifest (Blender 4.2+, `add-on`) |
 | `assets/workflow.svg` | Workflow diagram used in this README |
 | `assets/real_texture_render.png` | Background-mode test render with a generated texture and world |
+| `assets/screenshots/` | GUI screenshots used in this README |
 | `LICENSE` | GNU General Public License v3.0 or later |
 
 ## Testing status
 
-Tested with Blender 5.3.1 (portable Windows build) in background mode:
+Tested with Blender 5.3.1 and Blender 4.2.23 LTS (portable Windows builds):
 
-- `blender --command extension validate` passes.
+- `blender --command extension validate` passes on both versions.
 - `blender --command extension build` creates `pollinations_blender-1.0.0.zip`.
 - `blender --command extension install-file -r user_default -e <zip>` installs
-  and enables the extension in an isolated profile.
+  and enables the extension in an isolated profile on both versions.
 - The extension enables cleanly. The panel, operators and scene properties
   register.
 - A user API key was loaded into the add-on preferences. The account check
   (`/api/device/userinfo`) returned the user name. With no key, **Generate**
   stops with "Sign in or paste an API key first".
-- Three real image requests with the default free model
+- Real image requests with the default free model
   `black-forest-labs/flux.1-schnell` went through the extension's own operator,
-  background worker and result handler (512 x 512 texture, 512 x 512 reference,
-  1024 x 512 world):
+  background worker and result handler:
+  - Blender 5.3.1: texture, reference image and world background (3 requests).
+  - Blender 4.2.23 LTS: texture and world background (2 requests).
   - **Texture**: the image was packed and wired to the Principled BSDF Base
     Color of a UV sphere. A new `Pollinations Material` was created.
   - **Reference image**: a `Pollinations Reference` Image Empty was created with
@@ -194,6 +218,10 @@ Tested with Blender 5.3.1 (portable Windows build) in background mode:
     equirectangular Environment Texture using the packed image.
 - A Cycles CPU test render with the generated texture and the generated world
   background succeeded.
+- GUI test in Blender 5.3.1: the extension was installed in an isolated profile,
+  the key was loaded into the add-on preferences, and the Pollinations tab was
+  used in the 3D Viewport. Two real generations were made (texture and world)
+  and the screenshots above were taken with `bpy.ops.screen.screenshot`.
 
 ![Background-mode test render with a real generated texture and world](assets/real_texture_render.png)
 
@@ -205,10 +233,9 @@ The extension repository contains no API key.
 
 Not tested yet:
 
-- Interactive UI behavior in the Blender window (clicking buttons, the browser
-  approval screen, panel layout). The tests ran in background mode.
-- The full Blender 4.2 LTS line: the test ran on 5.3.1, and the manifest targets
-  4.2+.
+- The browser approval screen of the sign-in flow. The tests used an existing
+  API key.
+- Blender versions other than 5.3.1 and 4.2.23 LTS.
 
 ## Development
 
