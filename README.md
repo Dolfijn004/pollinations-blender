@@ -1,5 +1,7 @@
 # Pollinations AI for Blender
 
+[![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
+
 A Blender 4.2+ extension (add-on) that generates textures, reference images and
 world backgrounds from a text prompt with [Pollinations](https://pollinations.ai)
 models, directly from the 3D Viewport sidebar (N panel).
