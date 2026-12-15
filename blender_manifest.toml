@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "pollinations_blender"
+version = "1.0.0"
+name = "Pollinations AI"
+tagline = "Generate textures and reference images from prompts"
+maintainer = "Dolfijn004"
+type = "add-on"
+website = "https://github.com/Dolfijn004/pollinations-blender"
+tags = ["3D View", "Render", "Material"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Dolfijn004"]
+
+[permissions]
+network = "Call the Pollinations API to generate images"

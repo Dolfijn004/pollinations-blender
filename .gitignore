@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.zip
+build/
+*.blend
+*.blend1
+.DS_Store

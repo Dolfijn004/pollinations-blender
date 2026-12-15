@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Pollinations Blender workflow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12161c"/>
+      <stop offset="1" stop-color="#1b2029"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ff6b35"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb347"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Pollinations AI for Blender</text>
+  <text x="48" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#9aa7b8">Textures, reference images and world backgrounds from a prompt - Blender 4.2+ extension (N panel)</text>
+
+  <!-- Step 1 -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="112" width="264" height="244" rx="16" fill="#1f2630" stroke="#2e3a49"/>
+  </g>
+  <circle cx="84" cy="148" r="18" fill="url(#accent)"/>
+  <text x="84" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#12161c">1</text>
+  <text x="114" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Install</text>
+  <text x="72" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">Blender 4.2+</text>
+  <text x="72" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">Edit &gt; Preferences</text>
+  <text x="72" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">&gt; Extensions</text>
+  <text x="72" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#ffb347">Install from Disk...</text>
+  <text x="72" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">choose the extension zip</text>
+  <text x="72" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b98aa">Press N in the 3D Viewport</text>
+
+  <line x1="322" y1="234" x2="344" y2="234" stroke="#ffb347" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <g filter="url(#shadow)">
+    <rect x="356" y="112" width="264" height="244" rx="16" fill="#1f2630" stroke="#2e3a49"/>
+  </g>
+  <circle cx="392" cy="148" r="18" fill="url(#accent)"/>
+  <text x="392" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#12161c">2</text>
+  <text x="422" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Sign in</text>
+  <text x="380" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">Pollinations tab in the</text>
+  <text x="380" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">N panel (3D Viewport)</text>
+  <text x="380" y="254" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#ffb347">Sign in with Pollinations</text>
+  <text x="380" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">Approve in the browser</text>
+  <text x="380" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">Uses your own balance</text>
+  <text x="380" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b98aa">Quest credit works</text>
+
+  <line x1="630" y1="234" x2="652" y2="234" stroke="#ffb347" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <g filter="url(#shadow)">
+    <rect x="664" y="112" width="264" height="244" rx="16" fill="#1f2630" stroke="#2e3a49"/>
+  </g>
+  <circle cx="700" cy="148" r="18" fill="url(#accent)"/>
+  <text x="700" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#12161c">3</text>
+  <text x="730" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Prompt and model</text>
+  <rect x="688" y="178" width="216" height="34" rx="8" fill="#141a22" stroke="#334153"/>
+  <text x="700" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#9aa7b8">seamless bark texture...</text>
+  <rect x="688" y="222" width="216" height="30" rx="8" fill="#141a22" stroke="#334153"/>
+  <text x="700" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#c7d2e0">Model: FLUX.1 [schnell]</text>
+  <rect x="688" y="262" width="216" height="30" rx="8" fill="#141a22" stroke="#334153"/>
+  <text x="700" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#c7d2e0">Use as: Texture / Reference / World</text>
+  <text x="688" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b98aa">List from gen.pollinations.ai/models</text>
+
+  <line x1="938" y1="234" x2="960" y2="234" stroke="#ffb347" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <g filter="url(#shadow)">
+    <rect x="972" y="112" width="264" height="244" rx="16" fill="#1f2630" stroke="#2e3a49"/>
+  </g>
+  <circle cx="1008" cy="148" r="18" fill="url(#accent)"/>
+  <text x="1008" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#12161c">4</text>
+  <text x="1038" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Generate</text>
+  <text x="996" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">Runs in the background.</text>
+  <text x="996" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#c7d2e0">Blender stays responsive.</text>
+  <text x="996" y="254" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#ffb347">Texture on material</text>
+  <text x="996" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#ffb347">Reference image empty</text>
+  <text x="996" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#ffb347">World background</text>
+  <text x="996" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b98aa">Image packed in the .blend</text>
+
+  <text x="48" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b98aa">Diagram of the workflow. Panel layout: Account (Key, Sign in) and Generate (Prompt, Model, W/H, Seed, Use as, Generate).</text>
+</svg>
