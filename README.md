@@ -224,6 +224,12 @@ Tested with Blender 5.3.1 and Blender 4.2.23 LTS (portable Windows builds):
   the key was loaded into the add-on preferences, and the Pollinations tab was
   used in the 3D Viewport. Two real generations were made (texture and world)
   and the screenshots above were taken with `bpy.ops.screen.screenshot`.
+- Live sign-in test in Blender 5.3.1: in the normal user profile, **Sign in
+  with Pollinations** opened the Pollinations device approval page in the
+  browser ("Allow your device", with a device code, budget and expiry limits,
+  and the Generate permission). After approval, the add-on stored the new key
+  in Blender preferences, the key worked in Blender, and the panel showed
+  "Signed in as Dolfijn004".
 
 ![Background-mode test render with a real generated texture and world](assets/real_texture_render.png)
 
@@ -235,8 +241,6 @@ The extension repository contains no API key.
 
 Not tested yet:
 
-- The browser approval screen of the sign-in flow. The tests used an existing
-  API key.
 - Blender versions other than 5.3.1 and 4.2.23 LTS.
 
 ## Development
