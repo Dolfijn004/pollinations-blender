@@ -136,14 +136,16 @@ isolated profile. The test used two real generations with
 
 ![Pollinations panel with prompt and model](assets/screenshots/02_prompt_model.png)
 
-*Detail of the N-panel with the texture prompt and the model
-`black-forest-labs/flux.1-schnell` (shown as FLUX.1 Schnell). The sidebar is
-narrow, so long fields are shortened in the panel.*
+*Detail of the N-panel with the texture prompt
+`seamless teal and ochre tile pattern, top-down` (W/H 512, seed 618) and the
+model `black-forest-labs/flux.1-schnell`. The sidebar is narrow, so long fields
+are shortened in the panel; the model shows as `black-fore...1-schnell`.*
 
 ![Generated texture and world in the 3D Viewport](assets/screenshots/03_result.png)
 
-*After two generations: the sphere uses the generated teal and ochre tile
-texture, and the viewport shows the generated desert world background.*
+*After two generations (texture seed 618, world seed 707): the sphere uses the
+generated teal and ochre tile texture, and the viewport shows the generated
+desert world background.*
 
 ## Model list and credits
 
