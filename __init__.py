@@ -51,7 +51,7 @@ TARGET_ITEMS = [
 def _cache_path():
     try:
         folder = bpy.utils.user_resource(
-            "CONFIG", path="pollinations_blender", create=True
+            "CONFIG", path="pollinations_for_blender", create=True
         )
     except Exception:
         return None
@@ -170,7 +170,7 @@ def _image_worker(prompt, model, width, height, seed, api_key, target, object_na
             prompt, model, width, height, seed, api_key
         )
         ext = api.image_extension(data, content_type)
-        folder = os.path.join(tempfile.gettempdir(), "pollinations_blender")
+        folder = os.path.join(tempfile.gettempdir(), "pollinations_for_blender")
         os.makedirs(folder, exist_ok=True)
         path = os.path.join(
             folder, "pollinations_{}_{}.{}".format(int(time.time()), seed, ext)
@@ -357,13 +357,10 @@ def _start_models_refresh(scene, api_key):
 def _handle_image_done(scene, event):
     path = event["path"]
     img = None
+    packed = False
     try:
         img = bpy.data.images.load(path, check_existing=False)
         img.name = "Pollinations " + event["prompt"][:40].strip()
-        try:
-            img.pack()
-        except Exception as exc:
-            print("Pollinations: could not pack image:", exc)
     except Exception as exc:
         try:
             os.remove(path)
@@ -374,9 +371,16 @@ def _handle_image_done(scene, event):
         _job_done()
         return
     try:
-        os.remove(path)
-    except OSError:
-        pass
+        img.pack()
+        packed = True
+    except Exception as exc:
+        # Keep the temporary file when packing fails, so the image is not lost.
+        print("Pollinations: could not pack image:", exc)
+    if packed:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
     try:
         if event["target"] == "TEXTURE":
             message = _apply_texture(img, event["object_name"])

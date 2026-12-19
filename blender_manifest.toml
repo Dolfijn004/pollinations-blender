@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 
-id = "pollinations_blender"
+id = "pollinations_for_blender"
 version = "1.0.0"
 name = "Pollinations AI"
 tagline = "Generate textures and reference images from prompts"
@@ -21,6 +21,7 @@ paths_exclude_pattern = [
     ".git/",
     "*.zip",
     "assets/",
+    "tests/",
     "README.md",
     ".gitignore",
 ]

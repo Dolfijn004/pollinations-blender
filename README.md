@@ -57,7 +57,7 @@ Built for Pollinations Quest [#22484](https://github.com/pollinations/pollinatio
      ```
 
      This creates a zip next to the manifest (for example
-     `pollinations_blender-1.0.0.zip`).
+     `pollinations_for_blender-1.0.0.zip`).
 2. In Blender, open **Edit > Preferences > Extensions**.
 3. Open the menu in the top-right corner and choose **Install from Disk...**.
 4. Select the zip file. Make sure **Pollinations AI** is enabled.
@@ -153,7 +153,7 @@ desert world background.*
 
 - Image models come from the live endpoint <https://gen.pollinations.ai/models>.
   The list is filtered to image models, cached in the Blender config folder
-  (`pollinations_blender/models.json`), and sorted with the default and free
+  (`pollinations_for_blender/models.json`), and sorted with the default and free
   models first.
 - Models with `paid_only` are shown with `(paid)` and need paid credit. Other
   models work with Quest balance.
@@ -201,7 +201,7 @@ desert world background.*
 Tested with Blender 5.3.1 and Blender 4.2.23 LTS (portable Windows builds):
 
 - `blender --command extension validate` passes on both versions.
-- `blender --command extension build` creates `pollinations_blender-1.0.0.zip`.
+- `blender --command extension build` creates `pollinations_for_blender-1.0.0.zip`.
 - `blender --command extension install-file -r user_default -e <zip>` installs
   and enables the extension in an isolated profile on both versions.
 - The extension enables cleanly. The panel, operators and scene properties
@@ -250,6 +250,9 @@ Not tested yet:
 ```bash
 # Check Python syntax
 python -m py_compile api.py __init__.py
+
+# Run the plain-Python tests (bpy is stubbed, no Blender needed)
+python -m unittest discover -s tests -v
 
 # Validate and build the extension package
 blender --command extension validate
